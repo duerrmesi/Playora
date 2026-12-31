@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Datenschutzerklärung — Spielhalle für HugoSMP</title>
+  <meta name="description" content="Datenschutzhinweise der Spielhalle für HugoSMP gemäß DSGVO, BDSG, TDDDG und den HugoSMP-Regeln für Community-Websites.">
+  <meta name="theme-color" content="#7dbbff">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/fonts/fonts.css">
+  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    .legal-shell { max-width: 920px; margin: 0 auto; padding: 26px 20px 24px; position: relative; z-index: 1; }
+    .legal-card { background: #fff; border-radius: 22px; padding: clamp(20px, 4vw, 36px); box-shadow: var(--shadow-card); }
+    .legal-card h1 { font-family: var(--font-title); font-size: clamp(28px, 4vw, 38px); line-height: 1.08; margin: 0 0 6px; color: var(--ink-deep); }
+    .legal-card h2 { font-family: var(--font-title); font-size: 22px; margin: 26px 0 8px; color: var(--ink-deep); border-bottom: 1.5px solid var(--line); padding-bottom: 4px; }
+    .legal-card h3 { font-family: var(--font-title); font-size: 17px; margin: 16px 0 6px; color: var(--violet-ink); }
+    .legal-card p, .legal-card li { font-size: 14.5px; line-height: 1.65; color: var(--ink-soft); }
+    .legal-card ul { margin: 6px 0 12px; padding-left: 20px; }
+    .legal-meta { display: inline-block; padding: 4px 11px; border-radius: 999px; background: var(--violet-tint); color: var(--violet-ink); font-size: 12.5px; font-weight: 700; margin-bottom: 14px; }
+    .legal-box { background: var(--faint); border: 1.5px solid var(--line); border-radius: 14px; padding: 14px 16px; margin: 12px 0; }
+    .legal-warn { background: #fff7dc; border: 1.5px solid #ecc64f; border-radius: 14px; padding: 12px 16px; margin: 14px 0; font-size: 13.5px; color: #3f2b0b; }
+    .legal-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13.5px; }
+    .legal-table th, .legal-table td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    .legal-table th { background: var(--faint); color: var(--ink-deep); font-weight: 700; }
+    .legal-toc { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 18px; }
+    .legal-toc a { text-decoration: none; font-size: 12.5px; font-weight: 600; background: var(--violet-tint); color: var(--violet-ink); padding: 4px 10px; border-radius: 999px; }
+    .legal-toc a:hover { background: #e3d3f7; }
+    .back-row { margin-bottom: 14px; }
+    @media (max-width: 640px) { .legal-table { display: block; overflow-x: auto; } }
+  </style>
+</head>
+<body>
+  <div class="sky-backdrop" aria-hidden="true"></div>
+
+  <header class="topbar-wrap">
+    <nav class="topbar" aria-label="Hauptnavigation">
+      <div class="topbar-step-l" aria-hidden="true"></div>
+      <div class="topbar-links" style="display:flex">
+        <a class="top-link" href="/" style="text-decoration:none">Lobby</a>
+        <a class="top-link active" href="/datenschutz" style="text-decoration:none">Datenschutz</a>
+        <a class="top-link" href="/impressum" style="text-decoration:none">Impressum</a>
+      </div>
+      <div class="topbar-step-r" aria-hidden="true"></div>
+    </nav>
+  </header>
+
+  <main class="legal-shell">
+    <div class="back-row">
+      <a class="btn btn-soft btn-sm" href="/" style="text-decoration:none">← Zurück zur Spielhalle</a>
+    </div>
+
+    <article class="legal-card">
+      <span class="legal-meta">Stand: 31. Dezember 2026</span>
+      <h1>Datenschutzerklärung</h1>
+      <p>
+        Diese Datenschutzhinweise informieren dich über die Art, den Umfang und den Zweck der Verarbeitung personenbezogener Daten auf der Website
+        <strong>{{SITE_NAME}}</strong> gemäß der Datenschutz-Grundverordnung (<strong>DSGVO</strong>), dem Bundesdatenschutzgesetz (<strong>BDSG</strong>),
+        dem Telekommunikation-Digitale-Dienste-Datenschutz-Gesetz (<strong>TDDDG</strong>) sowie den Regeln für Community-Websites von HugoSMP.
+      </p>
+
+      <div class="legal-warn">
+        <strong>Hinweis für den Betreiber:</strong> Bitte trage vor dem Produktivbetrieb deine echten Angaben in der Datei <code>.env</code> ein
+        (<code>OPERATOR_NAME</code>, <code>OPERATOR_STREET</code>, <code>OPERATOR_CITY</code>, <code>OPERATOR_COUNTRY</code>, <code>OPERATOR_CONTACT</code>)
+        und lass diese Datenschutzerklärung sowie das Impressum bei Bedarf rechtlich prüfen (z.&nbsp;B. bei Werbung, Spenden oder bezahlten Mitgliedschaften).
+      </div>
+
+      <nav class="legal-toc" aria-label="Inhalt">
+        <a href="#verantwortlicher">1. Verantwortlicher</a>
+        <a href="#grundsaetze">2. Grundsätze &amp; Rechtsgrundlagen</a>
+        <a href="#hosting">3. Hosting &amp; Server-Logfiles</a>
+        <a href="#cookies">4. Cookies (TDDDG)</a>
+        <a href="#hugoauth">5. Login mit HugoAuth</a>
+        <a href="#hugopay">6. Zahlungen (HugoPay)</a>
+        <a href="#spiele">7. Spielbetrieb &amp; Chat</a>
+        <a href="#externe">8. Schriftarten &amp; externe Dienste</a>
+        <a href="#weitergabe">9. Weitergabe &amp; Drittstaaten</a>
+        <a href="#speicherdauer">10. Speicherdauer &amp; Löschung</a>
+        <a href="#rechte">11. Deine Rechte</a>
+        <a href="#kinder">12. Minderjährige</a>
+        <a href="#sicherheit">13. Sicherheit &amp; Änderungen</a>
+      </nav>
+
+      <h2 id="verantwortlicher">1. Verantwortlicher</h2>
+      <div class="legal-box">
+        <p style="margin:0">
+          <strong>{{SITE_NAME}}</strong><br>
+          Verantwortliche Person (Art. 4 Nr. 7 DSGVO): <strong>{{OPERATOR_NAME}}</strong><br>
+          Anschrift: {{OPERATOR_STREET}}, {{OPERATOR_CITY}}, {{OPERATOR_COUNTRY}}<br>
+          E-Mail: <a href="mailto:{{OPERATOR_CONTACT}}">{{OPERATOR_CONTACT}}</a>
+        </p>
+      </div>
+      <p>
+        Für die Dienste <strong>HugoAuth</strong>, <strong>HugoPay</strong> und die <strong>offizielle HugoSMP-API</strong> ist eigenständig
+        der Betreiber von HugoSMP (<code>www.hugosmp.net</code>) verantwortlich. Für die Verarbeitung auf dieser Community-Website sind ausschließlich wir verantwortlich.
+      </p>
+
+      <h2 id="grundsaetze">2. Grundsätze &amp; Rechtsgrundlagen</h2>
+      <p>Wir verarbeiten personenbezogene Daten nur nach dem Grundsatz der Datenminimierung (Art. 5 Abs. 1 lit. c DSGVO) — also nur Daten, die für den Betrieb der Spiele tatsächlich nötig sind.</p>
+      <ul>
+        <li><strong>Art. 6 Abs. 1 lit. b DSGVO</strong> (Vertragserfüllung / Nutzung der Website): Anmeldung per HugoAuth, Bereitstellung der Spieltische, Zuordnung und Abrechnung über HugoPay.</li>
+        <li><strong>Art. 6 Abs. 1 lit. f DSGVO</strong> (berechtigtes Interesse): technisch sicherer Serverbetrieb, Missbrauchs- und Betrugsschutz, Durchsetzung fairer Spielregeln.</li>
+        <li><strong>Art. 6 Abs. 1 lit. c DSGVO</strong> (rechtliche Verpflichtung): gesetzliche Aufbewahrungs- und Auskunftspflichten, sofern im Einzelfall anwendbar.</li>
+        <li><strong>§ 25 Abs. 2 Nr. 2 TDDDG</strong>: Setzen unseres technisch unbedingt erforderlichen Session-Cookies ohne vorherige Einwilligung.</li>
+      </ul>
+
+      <h2 id="hosting">3. Hosting &amp; Server-Logfiles</h2>
+      <p>
+        Beim Aufruf dieser Website verarbeitet der Webserver (bzw. unser Hosting-Anbieter als Auftragsverarbeiter gemäß Art. 28 DSGVO) automatisch technische Zugriffsdaten:
+      </p>
+      <ul>
+        <li>IP-Adresse des anfragenden Geräts (wenn möglich gekürzt bzw. nur kurzfristig zur Fehler- und Angriffsabwehr gespeichert)</li>
+        <li>Datum und Uhrzeit der Anfrage</li>
+        <li>aufgerufene Adresse / Ressource und HTTP-Statuscode</li>
+        <li>Browsertyp, Betriebssystem und Referrer-URL</li>
+      </ul>
+      <p>
+        Diese Daten dienen ausschließlich dem stabilen Betrieb und der IT-Sicherheit (Art. 6 Abs. 1 lit. f DSGVO) und werden nicht mit deinem Minecraft-Namen oder Spielprofil zusammengeführt.
+        Hosting-Anbieter: <strong>{{HOSTING_PROVIDER}}</strong>.
+      </p>
+
+      <h2 id="cookies">4. Cookies &amp; lokale Speicherung (§ 25 TDDDG)</h2>
+      <p>
+        Diese Website verwendet <strong>kein Tracking</strong>, <strong>keine Werbe-Cookies</strong>, <strong>keine Analyse-Tools</strong> (wie Google Analytics) und keine Social-Media-Pixel.
+        Es wird ausschließlich ein einziges technisch notwendiges Cookie gesetzt, damit du angemeldet bleiben und Spiele spielen kannst:
+      </p>
+      <table class="legal-table">
+        <thead>
+          <tr><th>Name</th><th>Zweck</th><th>Attribute</th><th>Speicherdauer</th><th>Rechtsgrundlage</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>hsmp_arena_sid</code></td>
+            <td>Speichert deine aktive Anmeldesitzung (HugoAuth)</td>
+            <td><code>HttpOnly</code>, <code>SameSite=Lax</code>, bei HTTPS <code>Secure</code></td>
+            <td>max. 7 Tage bzw. bis zur Abmeldung</td>
+            <td>§ 25 Abs. 2 Nr. 2 TDDDG, Art. 6 Abs. 1 lit. b DSGVO</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>Da ausschließlich ein technisch erforderliches Session-Cookie genutzt wird, ist nach dem TDDDG kein Cookie-Einwilligungsbanner erforderlich.</p>
+
+      <h2 id="hugoauth">5. Anmeldung mit HugoAuth (OpenID Connect mit PKCE)</h2>
+      <p>
+        Die Anmeldung erfolgt ausschließlich über den offiziellen Dienst <strong>HugoAuth</strong> (<code>https://www.hugosmp.net/oauth</code>).
+        Wir nutzen den Standard-Ablauf OpenID Connect (Authorization Code mit PKCE). Beim Klick auf „Mit HugoAuth anmelden“ wirst du direkt zu HugoSMP weitergeleitet.
+      </p>
+      <p><strong>Folgende Daten erhalten wir von HugoAuth (im <code>id_token</code>):</strong></p>
+      <ul>
+        <li><code>sub</code> — eine nur für diese Website gültige Spieler-Kennung (43 Zeichen)</li>
+        <li><code>name</code> — dein aktueller Minecraft-Spielername</li>
+        <li><code>uuid</code> — deine Minecraft-UUID</li>
+        <li><code>edition</code> — ob du Java oder Bedrock spielst</li>
+        <li><code>mode</code> — ob es sich um ein <code>test</code>- oder <code>live</code>-Konto handelt</li>
+      </ul>
+      <p><strong>Was wir ausdrücklich nicht erhalten und niemals abfragen:</strong> Passwörter, E-Mail-Adressen deines Minecraft- oder HugoAuth-Kontos, Discord-Daten, verknüpfte Zweitaccounts oder deinen Bannstatus.</p>
+
+      <h2 id="hugopay">6. Ingame-Zahlungen über HugoPay</h2>
+      <p>
+        Sämtliche Einsätze in Ingame-Geld laufen ausschließlich über <strong>HugoPay</strong> (<code>https://api.hugosmp.net</code>).
+        Wir führen <strong>kein eigenes Guthabenkonto</strong> für Spieler und verarbeiten <strong>keine echten Zahlungsdaten</strong> (wie Bankverbindungen, Kreditkarten oder PayPal-Konten).
+      </p>
+      <p>Für laufende Tische verarbeiten wir vorübergehend:</p>
+      <ul>
+        <li>Zahlungs-ID (<code>p_test_…</code> bzw. <code>p_live_…</code>) und eigene Bestellreferenz (<code>order</code>)</li>
+        <li>Topf-Name (<code>pot</code>), Einsatzhöhe, Gebühren-, Steuer- und Auszahlungsbeträge</li>
+        <li>Zahlungsstatus (z.&nbsp;B. <code>waiting</code>, <code>held</code>, <code>settled</code>, <code>refunded</code>)</li>
+      </ul>
+      <p>Ingame-Geld besitzt keinen realen Geldwert. Eine Auszahlung in echtes Geld oder ein Handel mit Ingame-Gegenständen für echtes Geld findet nicht statt.</p>
+
+      <h2 id="spiele">7. Spielbetrieb, WebSockets &amp; Tisch-Chat</h2>
+      <p>
+        Während einer aktiven Partie überträgt eine WebSocket-Verbindung Spielzüge, Tisch-Status und freiwillige Nachrichten im Tisch-Chat in Echtzeit an die Mitspieler am selben Tisch.
+        Derzeit werden Spielstände, Sitzungen und Tisch-Chats <strong>ausschließlich flüchtig im Arbeitsspeicher</strong> unseres Servers gehalten — es erfolgt keine dauerhafte Profilbildung über dein Spielverhalten und kein öffentliches Ranking über deine Historie.
+        Bitte poste im Tisch-Chat keine sensiblen persönlichen Daten (z.&nbsp;B. Adresse, Telefonnummer, E-Mail).
+      </p>
+
+      <h2 id="externe">8. Schriftarten &amp; externe Dienste</h2>
+      <ul>
+        <li>
+          <strong>Schriftarten (<code>Baloo 2</code> und <code>Rubik</code>):</strong> Diese Schriftarten sind <strong>vollständig lokal</strong> auf unserem eigenen Server hinterlegt (<code>/fonts/</code>).
+          Beim Laden der Seite wird <strong>keine Verbindung zu Google Fonts</strong> aufgebaut und keine IP-Adresse an Google übertragen.
+        </li>
+        <li>
+          <strong>Offizieller HugoAuth-Anmeldebutton:</strong> Zur unveränderten Darstellung des Pflicht-Buttons „Mit HugoAuth anmelden“ bindet die Hauptseite das Stylesheet
+          <code>https://www.hugosmp.net/hugoauth/v1/button.css</code> von HugoSMP ein. Dabei erhält HugoSMP technisch bedingt deine IP-Adresse und Browser-Header (Art. 6 Abs. 1 lit. f DSGVO).
+        </li>
+        <li>
+          <strong>Minecraft-Avatare:</strong> Standardmäßig werden Spieler-Avatare <strong>lokal als SVG</strong> erzeugt, sodass keine Drittanbieter angefragt werden.
+          Sofern der Betreiber optionale Live-Skin-Avatare aktiviert (<code>EXTERNAL_AVATARS=true</code>), werden diese über <code>https://mc-heads.net</code> geladen (IP-Übermittlung an den Bilderdienst auf Basis von Art. 6 Abs. 1 lit. f DSGVO).
+        </li>
+      </ul>
+
+      <h2 id="weitergabe">9. Weitergabe an Dritte &amp; Drittstaaten</h2>
+      <p>
+        Wir verkaufen deine Daten nicht, geben sie nicht an Werbenetzwerke weiter und übermitteln <strong>keine Spielerdaten an KI-Dienste</strong>.
+        Eine Übermittlung erfolgt nur, soweit dies für den Login (HugoAuth), die Zahlungsabwicklung (HugoPay), die technische Bereitstellung (Hosting-Anbieter) oder bei konkreten Regelverstößen bzw. Beschwerden gegenüber HugoSMP (gemäß Regeln §9.2) oder gesetzlichen Stellen erforderlich ist.
+      </p>
+      <p>
+        Bei einem Hosting außerhalb der EU/des EWR achten wir auf geeignete Garantien gemäß Art. 44 ff. DSGVO (z.&nbsp;B. EU-Standardvertragsklauseln oder Angemessenheitsbeschluss).
+      </p>
+
+      <h2 id="speicherdauer">10. Speicherdauer &amp; Löschung</h2>
+      <ul>
+        <li><strong>Aktive Sitzung (<code>hsmp_arena_sid</code>):</strong> maximal 7 Tage bzw. bis zum Klick auf „Abmelden“.</li>
+        <li><strong>Laufende Tische &amp; Chat:</strong> bis zum Abschluss/Abbruch der Runde bzw. bis zum Server-Neustart.</li>
+        <li><strong>Trennung über HugoAuth:</strong> Trennst du die Verbindung in deinem HugoAuth-Konto oder verlangst die Löschung, löschen wir sämtliche dir zugeordneten Daten <strong>binnen 7 Tagen</strong> (HugoSMP-Regel §4.5). Ausgenommen sind Daten, die zur Abwehr von Missbrauch (z.&nbsp;B. einer Sperre) oder aufgrund gesetzlicher Pflichten erforderlich bleiben.</li>
+        <li><strong>Beendigung des Projekts:</strong> Endet die Registrierung bei HugoSMP, werden alle Spielerdaten binnen <strong>30 Tagen</strong> gelöscht (HugoSMP-Regel §10.7).</li>
+      </ul>
+
+      <h2 id="rechte">11. Deine Rechte nach der DSGVO</h2>
+      <p>Du hast gegenüber dem Verantwortlichen jederzeit folgende Rechte:</p>
+      <ul>
+        <li><strong>Auskunft</strong> (Art. 15 DSGVO) darüber, welche Daten wir über dich gespeichert haben</li>
+        <li><strong>Berichtigung</strong> unrichtiger Daten (Art. 16 DSGVO)</li>
+        <li><strong>Löschung</strong> deiner Daten (Art. 17 DSGVO)</li>
+        <li><strong>Einschränkung der Verarbeitung</strong> (Art. 18 DSGVO)</li>
+        <li><strong>Datenübertragbarkeit</strong> (Art. 20 DSGVO)</li>
+        <li><strong>Widerspruch</strong> gegen Verarbeitungen auf Grundlage berechtigter Interessen (Art. 21 DSGVO)</li>
+        <li><strong>Widerruf</strong> erteilter Einwilligungen mit Wirkung für die Zukunft (Art. 7 Abs. 3 DSGVO)</li>
+      </ul>
+      <p>
+        Für Anfragen genügt eine formlose E-Mail an <a href="mailto:{{OPERATOR_CONTACT}}">{{OPERATOR_CONTACT}}</a>.
+      </p>
+      <p>
+        <strong>Beschwerderecht (Art. 77 DSGVO):</strong> Du hast außerdem das Recht, dich bei einer Datenschutz-Aufsichtsbehörde zu beschweren.
+        Eine Liste der zuständigen Aufsichtsbehörden in Deutschland findest du beim Bundesbeauftragten für den Datenschutz und die Informationsfreiheit (BfDI):
+        <a href="https://www.bfdi.bund.de/DE/Service/Anschriften/Laender/Laender-node.html" target="_blank" rel="noopener">bfdi.bund.de</a>.
+      </p>
+
+      <h2 id="kinder">12. Hinweis zu Minderjährigen</h2>
+      <p>
+        Unser Angebot richtet sich an Spielerinnen und Spieler von HugoSMP. Wenn du in Deutschland unter 16 Jahre alt bist und eine Einwilligung zur Datenverarbeitung erforderlich wäre, benötigst du die Zustimmung deiner Erziehungsberechtigten (Art. 8 DSGVO).
+        Das Konto bei HugoAuth selbst unterliegt zusätzlich den Nutzungsbedingungen von HugoSMP.
+      </p>
+
+      <h2 id="sicherheit">13. Datensicherheit &amp; Aktualisierung</h2>
+      <p>
+        Die Website ist für den verschlüsselten Betrieb per <strong>TLS/SSL (HTTPS)</strong> ausgelegt. Alle API-Schlüssel und das Client-Secret von HugoAuth liegen ausschließlich serverseitig und gelangen niemals in den Browser oder in das öffentliche Repository.
+        Bei einem Sicherheitsvorfall mit potenzieller Gefährdung von Spielerdaten informieren wir unverzüglich die zuständige Aufsichtsbehörde (Art. 33 DSGVO), betroffene Personen (Art. 34 DSGVO) sowie HugoSMP.
+      </p>
+      <p>
+        Wir passen diese Datenschutzerklärung an, sobald sich Funktionen, eingesetzte Dienste oder rechtliche Anforderungen ändern.
+      </p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="community-notice">
+        Community-Website. {{SITE_NAME}} ist ein Projekt von Spielern und wird nicht von HugoSMP betrieben.
+        Zum offiziellen Server: <a href="https://www.hugosmp.net" target="_blank" rel="noopener">www.hugosmp.net</a>
+      </p>
+      <div class="footer-links">
+        <a href="/">Lobby</a>
+        <a href="/datenschutz">Datenschutz</a>
+        <a href="/impressum">Impressum</a>
+        <span class="mc-disclaimer">Kein offizieller Minecraft-Dienst.</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

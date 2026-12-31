@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Impressum — Spielhalle für HugoSMP</title>
+  <meta name="description" content="Impressum und Anbieterkennzeichnung der Spielhalle für HugoSMP gemäß § 5 DDG.">
+  <meta name="theme-color" content="#7dbbff">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/fonts/fonts.css">
+  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    .legal-shell { max-width: 920px; margin: 0 auto; padding: 26px 20px 24px; position: relative; z-index: 1; }
+    .legal-card { background: #fff; border-radius: 22px; padding: clamp(20px, 4vw, 36px); box-shadow: var(--shadow-card); }
+    .legal-card h1 { font-family: var(--font-title); font-size: clamp(28px, 4vw, 38px); line-height: 1.08; margin: 0 0 6px; color: var(--ink-deep); }
+    .legal-card h2 { font-family: var(--font-title); font-size: 22px; margin: 24px 0 8px; color: var(--ink-deep); border-bottom: 1.5px solid var(--line); padding-bottom: 4px; }
+    .legal-card p, .legal-card li { font-size: 14.5px; line-height: 1.65; color: var(--ink-soft); }
+    .legal-box { background: var(--faint); border: 1.5px solid var(--line); border-radius: 14px; padding: 14px 16px; margin: 12px 0; }
+    .legal-warn { background: #fff7dc; border: 1.5px solid #ecc64f; border-radius: 14px; padding: 12px 16px; margin: 14px 0; font-size: 13.5px; color: #3f2b0b; }
+    .back-row { margin-bottom: 14px; }
+  </style>
+</head>
+<body>
+  <div class="sky-backdrop" aria-hidden="true"></div>
+
+  <header class="topbar-wrap">
+    <nav class="topbar" aria-label="Hauptnavigation">
+      <div class="topbar-step-l" aria-hidden="true"></div>
+      <div class="topbar-links" style="display:flex">
+        <a class="top-link" href="/" style="text-decoration:none">Lobby</a>
+        <a class="top-link" href="/datenschutz" style="text-decoration:none">Datenschutz</a>
+        <a class="top-link active" href="/impressum" style="text-decoration:none">Impressum</a>
+      </div>
+      <div class="topbar-step-r" aria-hidden="true"></div>
+    </nav>
+  </header>
+
+  <main class="legal-shell">
+    <div class="back-row">
+      <a class="btn btn-soft btn-sm" href="/" style="text-decoration:none">← Zurück zur Spielhalle</a>
+    </div>
+
+    <article class="legal-card">
+      <h1>Impressum</h1>
+      <p>Angaben gemäß <strong>§ 5 DDG</strong> (Digitale-Dienste-Gesetz) und Hinweis zu redaktionellen Inhalten nach <strong>§ 18 Abs. 2 MStV</strong>.</p>
+
+      <div class="legal-warn">
+        <strong>Hinweis für den Betreiber:</strong> Bitte fülle vor dem öffentlichen Betrieb alle Platzhalter über die <code>.env</code>-Datei aus
+        (<code>OPERATOR_NAME</code>, <code>OPERATOR_STREET</code>, <code>OPERATOR_CITY</code>, <code>OPERATOR_COUNTRY</code>, <code>OPERATOR_CONTACT</code>).
+        In Deutschland besteht eine Impressumspflicht insbesondere sobald eine Website geschäftsmäßig betrieben wird, Werbung enthält, Spenden sammelt oder bezahlte Mitgliedschaften anbietet.
+      </div>
+
+      <h2>Anbieter</h2>
+      <div class="legal-box">
+        <p style="margin:0">
+          <strong>{{OPERATOR_NAME}}</strong><br>
+          {{OPERATOR_STREET}}<br>
+          {{OPERATOR_CITY}}<br>
+          {{OPERATOR_COUNTRY}}
+        </p>
+      </div>
+
+      <h2>Kontakt</h2>
+      <p>
+        E-Mail: <a href="mailto:{{OPERATOR_CONTACT}}">{{OPERATOR_CONTACT}}</a><br>
+        <em>Hinweis: Bei Fragen zu deinem Minecraft-Account oder HugoAuth wende dich direkt an den offiziellen Support von HugoSMP (<a href="https://www.hugosmp.net" target="_blank" rel="noopener">www.hugosmp.net</a>).</em>
+      </p>
+
+      <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
+      <p>
+        {{OPERATOR_NAME}}, Anschrift wie oben.
+      </p>
+
+      <h2>Unabhängiges Community-Projekt</h2>
+      <p>
+        <strong>{{SITE_NAME}}</strong> ist ein unabhängiges Community-Projekt von Spielern und wird <strong>nicht</strong> von HugoSMP, Mojang oder Microsoft betrieben oder unterstützt.
+        Ingame-Geld hat keinen realen Geldwert. Auf dieser Website werden keine Ingame-Währungen, Items, Accounts, Ränge oder Spielvorteile gegen echtes Geld verkauft.
+      </p>
+
+      <h2>Streitbeilegung</h2>
+      <p>
+        Wir sind nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen (§ 36 VSBG).
+      </p>
+
+      <h2>Haftung für Inhalte &amp; Links</h2>
+      <p>
+        Die Inhalte dieser Website wurden mit größter Sorgfalt erstellt. Für externe Links zu fremden Websites (z.&nbsp;B. <code>www.hugosmp.net</code>) sind ausschließlich deren jeweilige Betreiber verantwortlich.
+        Bei Bekanntwerden von Rechtsverletzungen entfernen wir entsprechende Inhalte bzw. Links umgehend.
+      </p>
+
+      <h2>Datenschutz</h2>
+      <p>
+        Informationen zur Verarbeitung personenbezogener Daten findest du in unserer <a href="/datenschutz">Datenschutzerklärung</a>.
+      </p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="community-notice">
+        Community-Website. {{SITE_NAME}} ist ein Projekt von Spielern und wird nicht von HugoSMP betrieben.
+        Zum offiziellen Server: <a href="https://www.hugosmp.net" target="_blank" rel="noopener">www.hugosmp.net</a>
+      </p>
+      <div class="footer-links">
+        <a href="/">Lobby</a>
+        <a href="/datenschutz">Datenschutz</a>
+        <a href="/impressum">Impressum</a>
+        <span class="mc-disclaimer">Kein offizieller Minecraft-Dienst.</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

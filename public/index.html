@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spielhalle für HugoSMP — Duelle um HugoGeld</title>
+  <meta name="description" content="Community-Spielhalle für HugoSMP: Schiffe Versenken, Wordle, Codebreaker, Codenames, Käsekästchen, Sim, Sprouts und Kakao-Duell mit HugoAuth und HugoPay.">
+  <meta name="theme-color" content="#7dbbff">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/fonts/fonts.css">
+  <link rel="stylesheet" href="https://www.hugosmp.net/hugoauth/v1/button.css">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="sky-backdrop" aria-hidden="true"></div>
+
+  <header class="topbar-wrap">
+    <nav class="topbar" aria-label="Hauptnavigation">
+      <div class="topbar-step-l" aria-hidden="true"></div>
+      <button class="nav-home" type="button" data-nav="overview" title="Übersicht">
+        <span class="flag-de" aria-hidden="true"></span>
+        <span class="home-glyph" id="home-glyph"></span>
+      </button>
+      <div class="topbar-links">
+        <button class="top-link active" type="button" data-nav="overview">Lobby</button>
+        <button class="top-link" type="button" data-nav="games">Spiele</button>
+        <button class="top-link" type="button" data-nav="rules">Regeln</button>
+        <button class="top-link" type="button" data-nav="news">News</button>
+        <a class="top-link" href="/datenschutz" style="text-decoration:none">Datenschutz</a>
+      </div>
+      <button class="nav-cta" type="button" id="btn-top-create">
+        <span class="cta-plus">+</span>
+        <span>Neuer Tisch</span>
+      </button>
+      <div class="topbar-step-r" aria-hidden="true"></div>
+    </nav>
+  </header>
+
+  <main class="shell">
+    <div class="page-head">
+      <h1 id="page-title">Spielhalle</h1>
+      <p id="page-subtitle">Spiel gegen andere um HugoGeld. Ein Klick per HugoAuth, Auszahlung direkt über HugoPay.</p>
+    </div>
+
+    <div class="layout">
+      <!-- Left sidebar matching HugoSMP account card -->
+      <aside class="sidebar-card">
+        <div class="profile-banner" id="profile-banner">
+          <div class="profile-name-pill" id="profile-name">Gast</div>
+          <div class="profile-avatar-wrap" id="profile-avatar"></div>
+          <div class="profile-mode-chip" id="profile-mode-chip">Testmodus</div>
+        </div>
+
+        <nav class="side-nav" id="side-nav" aria-label="Bereiche und Spiele">
+          <!-- populated by app.js -->
+        </nav>
+
+        <div class="side-foot">
+          <button class="side-logout" id="btn-side-auth" type="button">Mit HugoAuth anmelden</button>
+        </div>
+      </aside>
+
+      <!-- Main stacked column -->
+      <section class="main-col" id="main-col">
+        <!-- populated dynamically by app.js -->
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="community-notice">
+        Community-Website. Spielhalle für HugoSMP ist ein Projekt von Spielern und wird nicht von HugoSMP betrieben.
+        Zum offiziellen Server: <a href="https://www.hugosmp.net" target="_blank" rel="noopener">www.hugosmp.net</a>
+      </p>
+      <div class="footer-links">
+        <button type="button" class="link-btn" data-nav="rules">Regeln &amp; Auszahlung</button>
+        <a href="/datenschutz" class="link-btn">Datenschutz</a>
+        <a href="/impressum" class="link-btn">Impressum</a>
+        <span id="footer-contact">Kontakt</span>
+        <span class="mc-disclaimer">Kein offizieller Minecraft-Dienst.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal host -->
+  <div class="modal-backdrop hidden" id="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card" id="modal-card">
+      <button class="modal-close" type="button" id="modal-close" aria-label="Schließen">×</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast host -->
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+# Abhängigkeiten
+node_modules/
+
+# Geheime Schlüssel & lokale Konfiguration (NIEMALS committen!)
+.env
+.env.*
+!.env.example
+
+# Logs & Cache
+npm-debug.log*
+*.log
+.DS_Store
+Thumbs.db

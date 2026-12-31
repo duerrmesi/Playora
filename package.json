@@ -1,0 +1,19 @@
+{
+  "name": "spielhalle-fuer-hugosmp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Community-Spielhalle für HugoSMP mit HugoAuth, HugoPay und acht Geschicklichkeits- und Strategiespielen.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node tests/smoke.test.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "ws": "^8.18.1",
+    "jose": "^6.0.10",
+    "dotenv": "^16.4.7",
+    "cookie-parser": "^1.4.7"
+  }
+}
