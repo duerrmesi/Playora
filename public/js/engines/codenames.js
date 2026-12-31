@@ -1,4 +1,4 @@
-import { CODENAMES_WORDS } from '../words.js';
+import { CODENAMES_WORDS } from './words.js';
 
 export const meta = {
   id: 'codenames',

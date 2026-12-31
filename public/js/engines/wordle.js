@@ -1,4 +1,4 @@
-import { WORDLE_ANSWERS } from '../words.js';
+import { WORDLE_ANSWERS } from './words.js';
 
 export const meta = {
   id: 'wordle',

@@ -1,6 +1,23 @@
 # Spielhalle für HugoSMP
 
-Eine Community-Website für [HugoSMP](https://www.hugosmp.net) mit **8 Multiplayer-Geschicklichkeits- und Strategiespielen** um einstellbare Einsätze in HugoGeld — gestaltet im Stil der offiziellen HugoSMP-Website.
+Eine Community-Website für [HugoSMP](https://www.hugosmp.net) mit **8 Geschicklichkeits- und Strategiespielen** — vorbereitet sowohl für **GitHub Pages (sofortige Browser-Vorschau)** als auch für den **vollen Live-Betrieb mit Node.js, HugoAuth, HugoPay und Echtzeit-Multiplayer**.
+
+## Wichtig: GitHub Pages vs. Live-Betrieb mit HugoSMP
+- **Auf GitHub Pages** läuft die komplette Website sofort **ohne Server**: Lobby, alle **8 Spiele gegen den Bot** (mit simulierten HugoPay-Töpfen), Regeln, `/datenschutz`, `/impressum` und lokale Schriftarten (`Baloo 2` & `Rubik`).
+- **Echter HugoAuth-Login, echte HugoPay-Zahlungen (`hsmp_live_…`) und Online-Multiplayer (WebSockets)** sind auf reinem GitHub Pages **technisch nicht möglich**, weil GitHub Pages keinen Node.js-Server ausführt und API-Schlüssel laut HugoSMP-Regel §3.5 niemals im Browser-Code stehen dürfen.
+- Für den echten Live-Betrieb hostest du zusätzlich einfach `server.js` auf einem kleinen Node.js-Host (z. B. Render, Railway, Fly.io oder einem VPS). Sobald die Website über `server.js` läuft, schaltet das Frontend automatisch von der Vorschau auf den echten Online-Modus um!
+
+## Auf GitHub hochladen & GitHub Pages aktivieren
+1. Erstelle auf [github.com/new](https://github.com/new) ein neues leeres Repository.
+2. Lade diesen Ordner hoch (entweder per **„Add file → Upload files“** auf GitHub — ohne `node_modules` und ohne `.env` — oder sauber per Git):
+   ```bash
+   git remote add origin https://github.com/<DEIN-USER>/<DEIN-REPO>.git
+   git push -u origin main
+   ```
+3. Öffne im Repository **Settings → Pages**:
+   - **Empfohlen:** Unter *Build and deployment → Source* auf **GitHub Actions** stellen (der Workflow `.github/workflows/pages.yml` veröffentlicht `public/` automatisch!).
+   - **Alternative:** *Deploy from a branch* → `main` / `/ (root)` (die `index.html` im Hauptordner leitet automatisch auf `public/index.html` weiter).
+4. Nach ca. 1 Minute ist deine Seite unter `https://<DEIN-USER>.github.io/<DEIN-REPO>/` live!
 
 ## Enthaltene Spiele
 1. **Schiffe Versenken** — 10×10, komplette Flotte, Abstandsregel, `R`/Rechtsklick drehen, Treffer = nochmal dran.
@@ -10,44 +27,19 @@ Eine Community-Website für [HugoSMP](https://www.hugosmp.net) mit **8 Multiplay
 5. **Käsekästchen** — 4×4, 5×5 oder 6×6, Extra-Zug beim Schließen eines Kästchens.
 6. **Sim** — Graphenspiel auf 6 Punkten (K₆): Wer ein eigenes Dreieck färbt, verliert sofort.
 7. **Sprouts** — Freihand-Kurven auf SVG zeichnen, neuer Punkt auf jeder Kurve, keine Kreuzungen, max. 3 Anschlüsse pro Punkt.
-8. **Kakao-Duell** — Das Marshmallow-Spiel von Mrs. Claus & Santa mit **beiden Varianten**:
-   - **Rematch (Standard):** 50 Mini-Marshmallows, Zahlen 1–10 jeweils nur **einmal** für beide zusammen; größere Zahl nimmt den gesamten Rest.
-   - **Klassisch:** 50 Mini-Marshmallows, Zahlen 1–10 beliebig oft, max. Restmenge.
+8. **Kakao-Duell** — Das Marshmallow-Spiel von Mrs. Claus & Santa mit **Rematch-Modus** (jede Zahl 1–10 nur einmal, Rest mitnehmen erlaubt) und **Klassisch-Modus**.
 
 ## Datenschutz & Rechtliches (Deutschland)
-- Eigenständige, ohne JavaScript lesbare Seiten unter **`/datenschutz`** (DSGVO, BDSG, TDDDG, HugoSMP-Regeln §4) und **`/impressum`** (§ 5 DDG, § 18 Abs. 2 MStV).
-- **Lokal gehostete Schriftarten** (`Baloo 2` und `Rubik` in `public/fonts/`) — **keine** Verbindung zu Google Fonts.
-- **Lokale SVG-Avatare** als Standard — optionale Live-Skins über `mc-heads.net` nur bei `EXTERNAL_AVATARS=true`.
-- **Kein Tracking, kein Cookie-Banner nötig:** Nur ein technisch notwendiges Session-Cookie (`hsmp_arena_sid`, `HttpOnly`, `SameSite=Lax`, § 25 Abs. 2 Nr. 2 TDDDG).
-- **Pflicht-Fußzeile** nach HugoSMP-Regel §13 auf jeder Seite (inkl. `/datenschutz` und `/impressum`).
-- Vor dem Produktivbetrieb bitte alle Betreiber-Angaben in `.env` eintragen und die Texte bei Bedarf rechtlich prüfen lassen.
+- Eigenständige Seiten: `public/datenschutz.html` (`/datenschutz`) und `public/impressum.html` (`/impressum`) — DSGVO, BDSG, TDDDG, § 5 DDG, § 18 Abs. 2 MStV und HugoSMP-Pflicht-Fußzeile (§13).
+- **Lokal gehostete Schriftarten** (`Baloo 2` und `Rubik` in `public/fonts/`) — keine Verbindung zu Google Fonts.
+- **Lokale SVG-Avatare** als Standard — `mc-heads.net` nur optional bei `EXTERNAL_AVATARS=true`.
+- **Kein Tracking / kein Cookie-Banner nötig.**
+- Vor der Veröffentlichung bitte alle Platzhalter (`[Vor- und Nachname eintragen]`, Straße, PLZ/Ort, E-Mail, Hosting-Anbieter) direkt in den HTML-Dateien bzw. in `.env` ausfüllen und bei Bedarf rechtlich prüfen lassen.
 
-## HugoSMP-Integration
-- **HugoAuth (OpenID Connect mit PKCE):** `/auth/login` → `https://www.hugosmp.net/oauth/authorize` → Token-Tausch & JWKS-Prüfung mit `jose`. Unveränderter offizieller Button über `https://www.hugosmp.net/hugoauth/v1/button.css`.
-- **HugoPay (Topf-Verfahren, kein Zwischenkonto):** Jeder Tisch nutzt einen eigenen offenen Topf (`to: "open"`, `pot: "match-<code-id>"`), Gebühr 4–10 % konfigurierbar (Hälfte HugoSMP-Steuer, Hälfte Website), volle Rückzahlung bei Unentschieden/Abbruch.
-- **Server- & News-API:** `/v1/server` & `/v1/news?lang=de` serverseitig gecacht.
-- **Domain-Verifizierung:** `/.well-known/hugosmp.txt` liest automatisch `HUGOSMP_VERIFY_TOKEN` aus `.env`.
-
-## Lokal starten & testen
+## Lokal mit Node.js starten & testen
 ```bash
 npm install
 npm test
 npm start
 ```
-Öffne `http://localhost:3000`. Solange keine Schlüssel in `.env` eingetragen sind, läuft automatisch ein lokaler **Testmodus-Simulator** (Test-Login + `p_test_…`-Zahlungen + Bot-Gegner).
-
-## Auf GitHub hochladen
-1. Erstelle auf [github.com/new](https://github.com/new) ein neues leeres Repository (ohne README/.gitignore).
-2. Führe im Projektordner aus:
-```bash
-git remote add origin https://github.com/<DEIN-USER>/<DEIN-REPO>.git
-git branch -M main
-git push -u origin main
-```
-*(Prüfe vorher mit `git status`, dass `.env` **nicht** getrackt wird — sie steht bereits in `.gitignore`.)*
-
-## Live-Betrieb mit HugoSMP verbinden
-1. `.env.example` nach `.env` kopieren.
-2. Website unter `https://www.hugosmp.net/account/sites/` anmelden.
-3. `HUGOSMP_VERIFY_TOKEN`, `HUGOSMP_CLIENT_ID`, `HUGOSMP_CLIENT_SECRET`, `HUGOPAY_KEY` (erst `hsmp_test_…`, nach Freischaltung `hsmp_live_…`) sowie deine Impressum-/Datenschutz-Angaben (`OPERATOR_*`, `HOSTING_PROVIDER`) eintragen.
-4. `HUGOSMP_MODE=test` lassen bis die Freischaltung durch das HugoSMP-Team erfolgt ist, danach `HUGOSMP_MODE=live`.
+Öffne `http://localhost:3000`.

@@ -211,13 +211,12 @@ function escapeHtml(val) {
 function renderLegalPage(fileName) {
   const raw = fs.readFileSync(path.join(__dirname, 'public', fileName), 'utf8');
   return raw
-    .replaceAll('{{SITE_NAME}}', escapeHtml(config.siteName))
-    .replaceAll('{{OPERATOR_NAME}}', escapeHtml(config.operatorName))
-    .replaceAll('{{OPERATOR_STREET}}', escapeHtml(config.operatorStreet))
-    .replaceAll('{{OPERATOR_CITY}}', escapeHtml(config.operatorCity))
-    .replaceAll('{{OPERATOR_COUNTRY}}', escapeHtml(config.operatorCountry))
-    .replaceAll('{{OPERATOR_CONTACT}}', escapeHtml(config.operatorContact))
-    .replaceAll('{{HOSTING_PROVIDER}}', escapeHtml(config.hostingProvider));
+    .replaceAll('Spielhalle für HugoSMP', escapeHtml(config.siteName))
+    .replaceAll('[Vor- und Nachname eintragen]', escapeHtml(config.operatorName))
+    .replaceAll('[Straße und Hausnummer]', escapeHtml(config.operatorStreet))
+    .replaceAll('[PLZ Ort]', escapeHtml(config.operatorCity))
+    .replaceAll('kontakt@example.de', escapeHtml(config.operatorContact))
+    .replaceAll('[Hosting-Anbieter eintragen, z. B. GitHub Pages]', escapeHtml(config.hostingProvider));
 }
 
 // Standalone German legal pages (always readable without JS — also for HugoSMP's daily automated check)

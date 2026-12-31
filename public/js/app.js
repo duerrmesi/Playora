@@ -2,8 +2,11 @@ import { icon } from './icons.js';
 import { renderAvatarInto, renderHeadHtml } from './avatar.js';
 import { fmtMoney, esc, apiJson } from './api.js';
 import { ArenaSocket } from './ws.js';
+import { StaticArenaBackend } from './staticBackend.js';
 import { drawHeroArenaCanvas } from './heroArt.js';
 import { GAME_VIEWS } from './games/index.js';
+
+let staticBackend = null;
 
 const app = {
   site: null,
@@ -130,11 +133,11 @@ function renderSidebar() {
       <span class="side-icon">${icon('news')}</span>
       <span>Server-News</span>
     </button>
-    <a class="side-item" href="/datenschutz" style="text-decoration:none">
+    <a class="side-item" href="./datenschutz.html" style="text-decoration:none">
       <span class="side-icon">${icon('shield')}</span>
       <span>Datenschutz</span>
     </a>
-    <a class="side-item" href="/impressum" style="text-decoration:none">
+    <a class="side-item" href="./impressum.html" style="text-decoration:none">
       <span class="side-icon">${icon('scroll')}</span>
       <span>Impressum</span>
     </a>
@@ -178,10 +181,11 @@ function openAuthModal() {
     </p>
     <div class="hugoauth-wrap">
       <div class="hugoauth-box">
-        <a class="hugoauth" href="/auth/login"><i></i><b>Mit HugoAuth anmelden</b></a>
+        <a class="hugoauth" href="${staticBackend ? 'https://www.hugosmp.net/websites/' : '/auth/login'}" ${staticBackend ? 'target="_blank" rel="noopener"' : ''}><i></i><b>Mit HugoAuth anmelden</b></a>
         <a class="hugoauth-by" href="https://www.hugosmp.net" target="_blank" rel="nofollow noopener">Ein Dienst von <b>HugoSMP.net</b></a>
       </div>
     </div>
+    ${staticBackend ? `<p style="margin:6px 0 0;font-size:12.5px;color:#6b5a88;text-align:center">Auf GitHub Pages läuft die statische Vorschau ohne Server — nutze unten den Testnamen zum Ausprobieren. Für den echten HugoAuth-Login bitte den Node.js-Server (<code>server.js</code>) hosten.</p>` : ''}
     ${canDemo ? `
       <div style="border-top:1.5px solid #e6daf6;margin-top:14px;padding-top:14px">
         <div class="pill gold" style="margin-bottom:8px">${isSim ? 'Lokaler Testmodus aktiv' : 'Test-Anmeldung verfügbar'}</div>
@@ -206,7 +210,9 @@ function openAuthModal() {
       const name = body.querySelector('#demo-mc-name').value.trim();
       const edition = body.querySelector('#demo-mc-edition').value;
       try {
-        const res = await apiJson('/api/auth/demo-login', { method: 'POST', body: { name, edition } });
+        const res = staticBackend
+          ? staticBackend.demoLogin(name, edition)
+          : await apiJson('/api/auth/demo-login', { method: 'POST', body: { name, edition } });
         app.player = res.player;
         app.socket?.send({ type: 'refresh_auth' });
         closeModal();
@@ -277,14 +283,15 @@ function openCreateModal(defaultGameId = 'kakao', defaultWithBot = false) {
 
       <div style="display:flex;gap:16px;flex-wrap:wrap;margin:10px 0">
         <label style="display:flex;align-items:center;gap:7px;font-size:13.5px;font-weight:600;cursor:pointer">
-          <input type="checkbox" id="cr-bot" ${defaultWithBot ? 'checked' : ''}>
+          <input type="checkbox" id="cr-bot" ${defaultWithBot || staticBackend ? 'checked' : ''} ${staticBackend ? 'disabled' : ''}>
           <span>Gegen Bot testen (sofort)</span>
         </label>
         <label style="display:flex;align-items:center;gap:7px;font-size:13.5px;font-weight:600;cursor:pointer">
-          <input type="checkbox" id="cr-private">
+          <input type="checkbox" id="cr-private" ${staticBackend ? 'checked disabled' : ''}>
           <span>Privat (nur per Code)</span>
         </label>
       </div>
+      ${staticBackend ? `<p style="margin:4px 0 8px;font-size:12.5px;color:#6b5a88">GitHub-Pages-Vorschau: Hier läuft alles lokal im Browser gegen den Bot. Online-PvP mit echtem HugoPay benötigt den Node.js-Server.</p>` : ''}
 
       <div class="fee-preview" id="cr-fee-preview"></div>
 
@@ -348,16 +355,16 @@ function openCreateModal(defaultGameId = 'kakao', defaultWithBot = false) {
         }
       });
       try {
-        const res = await apiJson('/api/rooms', {
-          method: 'POST',
-          body: {
-            gameId: selGame.value,
-            stake: Number(stakeInp.value),
-            options,
-            isPrivate: body.querySelector('#cr-private').checked,
-            withBot: botChk.checked,
-          },
-        });
+        const payload = {
+          gameId: selGame.value,
+          stake: Number(stakeInp.value),
+          options,
+          isPrivate: body.querySelector('#cr-private').checked,
+          withBot: botChk.checked,
+        };
+        const res = staticBackend
+          ? staticBackend.createRoom(payload)
+          : await apiJson('/api/rooms', { method: 'POST', body: payload });
         closeModal();
         joinRoomByCode(res.code);
       } catch (err) {
@@ -403,10 +410,14 @@ function openSimPaymentModal(roomCode, pay) {
     body.querySelector('#sp-cancel').addEventListener('click', closeModal);
     body.querySelector('#sp-confirm').addEventListener('click', async () => {
       try {
-        await apiJson(`/api/rooms/${encodeURIComponent(roomCode)}/pay/confirm`, {
-          method: 'POST',
-          body: { simulate: true },
-        });
+        if (staticBackend) {
+          staticBackend.confirmPayment(roomCode);
+        } else {
+          await apiJson(`/api/rooms/${encodeURIComponent(roomCode)}/pay/confirm`, {
+            method: 'POST',
+            body: { simulate: true },
+          });
+        }
         closeModal();
         toast('Einsatz im Test-Topf bestätigt!', 'success');
       } catch (err) {
@@ -428,6 +439,20 @@ function renderBannerHtml() {
           </div>
         </div>
         <button type="button" class="btn-dark" id="banner-login-btn">Anmelden</button>
+      </div>
+    `;
+  }
+  if (app.site?.staticMode) {
+    return `
+      <div class="alert-banner">
+        <div class="alert-banner-left">
+          <div class="alert-icon">${icon('coin', 22)}</div>
+          <div>
+            <strong>GitHub-Pages-Vorschau (Testmodus)</strong>
+            <p>Alle 8 Spiele sind hier direkt im Browser gegen den Bot spielbar (Spielgeld). Für Online-PvP, echten HugoAuth-Login &amp; HugoPay-Auszahlungen läuft das enthaltene Node.js-Backend (<code>server.js</code>).</p>
+          </div>
+        </div>
+        <button type="button" class="btn-dark" data-nav-inline="rules">So geht’s</button>
       </div>
     `;
   }
@@ -890,7 +915,9 @@ function renderRoom(main) {
   });
   main.querySelector('#rm-pay-btn')?.addEventListener('click', async () => {
     try {
-      const res = await apiJson(`/api/rooms/${encodeURIComponent(room.code)}/pay`, { method: 'POST' });
+      const res = staticBackend
+        ? staticBackend.startPayment(room.code)
+        : await apiJson(`/api/rooms/${encodeURIComponent(room.code)}/pay`, { method: 'POST' });
       const pay = res.payment;
       if (pay.state === 'held') {
         toast('Einsatz direkt bestätigt (Schnell bezahlen)!', 'success');
@@ -1050,7 +1077,8 @@ async function init() {
   $('#btn-top-create').addEventListener('click', () => openCreateModal('kakao', false));
   $('#btn-side-auth').addEventListener('click', async () => {
     if (app.player) {
-      await apiJson('/api/auth/logout', { method: 'POST' }).catch(() => {});
+      if (staticBackend) staticBackend.logout();
+      else await apiJson('/api/auth/logout', { method: 'POST' }).catch(() => {});
       app.player = null;
       app.activeRoom = null;
       app.socket?.send({ type: 'refresh_auth' });
@@ -1062,8 +1090,24 @@ async function init() {
     }
   });
 
+  const handleSocketMsg = (msg) => {
+    if (msg.type === 'welcome' || msg.type === 'lobby_update') {
+      app.rooms = msg.rooms || [];
+      app.stats = msg.stats || app.stats;
+      renderSidebar();
+      if (app.view === 'overview' || app.view.startsWith('game:')) renderMain();
+    } else if (msg.type === 'room_state') {
+      app.activeRoom = msg.room;
+      app.view = 'room';
+      renderMain();
+      updateTopAndSideActive();
+    } else if (msg.type === 'error') {
+      toast(msg.error, 'error');
+    }
+  };
+
   try {
-    const data = await apiJson('/api/bootstrap');
+    const data = await apiJson('./api/bootstrap');
     app.site = data.site;
     app.player = data.player;
     app.games = data.games;
@@ -1072,9 +1116,18 @@ async function init() {
     app.server = data.server;
     app.news = data.news;
     $('#footer-contact').textContent = `Kontakt: ${data.site.operatorContact}`;
-  } catch (err) {
-    toast(`Fehler beim Laden: ${err.message}`, 'error');
-    return;
+  } catch {
+    // No Node backend detected (e.g. GitHub Pages): run full browser demo mode
+    staticBackend = new StaticArenaBackend(handleSocketMsg);
+    const data = staticBackend.getBootstrap();
+    app.site = data.site;
+    app.player = data.player;
+    app.games = data.games;
+    app.rooms = data.rooms;
+    app.stats = data.stats;
+    app.server = data.server;
+    app.news = data.news;
+    $('#footer-contact').textContent = `Kontakt: ${data.site.operatorContact}`;
   }
 
   renderProfile();
@@ -1094,26 +1147,12 @@ async function init() {
     history.replaceState({}, '', location.pathname);
   }
 
-  app.socket = new ArenaSocket((msg) => {
-    if (msg.type === 'welcome' || msg.type === 'lobby_update') {
-      app.rooms = msg.rooms || [];
-      app.stats = msg.stats || app.stats;
-      renderSidebar();
-      if (app.view === 'overview' || app.view.startsWith('game:')) renderMain();
-    } else if (msg.type === 'room_state') {
-      app.activeRoom = msg.room;
-      app.view = 'room';
-      renderMain();
-      updateTopAndSideActive();
-    } else if (msg.type === 'error') {
-      toast(msg.error, 'error');
-    }
-  });
+  app.socket = staticBackend ? staticBackend : new ArenaSocket(handleSocketMsg);
 
   const roomParam = params.get('room');
   const paidParam = params.get('paid');
   if (roomParam && app.player) {
-    if (paidParam) {
+    if (paidParam && !staticBackend) {
       await apiJson(`/api/rooms/${encodeURIComponent(roomParam)}/pay/confirm`, {
         method: 'POST',
         body: { simulate: false },
